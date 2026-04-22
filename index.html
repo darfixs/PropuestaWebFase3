@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SmartRestaurant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <main id="app">
+    
+    <!-- 🟢 PÁGINA 1: INICIO -->
+    <section id="page-home" class="page active" data-page="home">
+      <div class="page-content">
+        <div class="hero-badge"><span class="dot"></span> Innovación Sostenible 2026</div>
+        <h1>¿Cuánto papel desperdicia<br>tu restaurante?</h1>
+        <p class="hero-sub">Cada ticket impreso es un árbol menos. Descubre el impacto real de tu negocio y cómo <strong>SmartRestaurant</strong> lo elimina por completo con facturación 100% digital.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="simulator">📊 Simular impacto</button>
+          <button class="btn btn-ghost" data-nav="demo">🧾 Ver demo</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="num">280K</span><span class="lbl">Restaurantes en 🇪🇸</span></div>
+          <div class="stat sep"></div>
+          <div class="stat"><span class="num">100%</span><span class="lbl">Evitable con software</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📊 PÁGINA 2: SIMULADOR -->
+    <section id="page-simulator" class="page" data-page="simulator">
+      <div class="page-content split">
+        <div class="sim-form-panel">
+          <h2>Simulador de Impacto</h2>
+          <p>Introduce tus datos diarios para proyectar el coste anual.</p>
+          <form id="simForm">
+            <div class="field">
+              <label><i data-lucide="users"></i> Clientes diarios</label>
+              <input type="number" id="sim-clients" value="120" min="1">
+            </div>
+            <div class="field">
+              <label><i data-lucide="receipt"></i> Tickets por cliente</label>
+              <input type="number" id="sim-tickets" value="2" min="1">
+            </div>
+            <div class="field">
+              <label><i data-lucide="calendar"></i> Días abiertos al año</label>
+              <input type="number" id="sim-days" value="330" min="1">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Calcular impacto</button>
+          </form>
+        </div>
+        <div class="sim-results-panel" id="simResults">
+          <div class="placeholder">
+            <i data-lucide="bar-chart-2" size="48"></i>
+            <h3>Pulsa "Calcular impacto"</h3>
+            <p>Los resultados aparecerán aquí</p>
+          </div>
+          
+          <!-- TARJETAS PRINCIPALES -->
+          <div class="grid-cards" id="simCards" hidden>
+            <div class="card"><i data-lucide="receipt" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">tickets</span></div>
+            <div class="card"><i data-lucide="scroll-text" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">metros papel</span></div>
+            <div class="card"><i data-lucide="banknote" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">€ / año</span></div>
+            <div class="card"><i data-lucide="tree-deciduous" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">árboles</span></div>
+            <div class="card"><i data-lucide="wind" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">kg CO₂</span></div>
+            <div class="card"><i data-lucide="droplets" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">L agua</span></div>
+          </div>
+
+          <!-- TARJETAS DE AHORRO (MISMO ESTILO) -->
+          <div class="savings-section" id="savingsStats" hidden>
+            <h3 class="savings-title">💰 Lo que ahorrarías anualmente</h3>
+            <div class="grid-cards savings-grid">
+              <div class="card"><i data-lucide="monitor" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">€ papel e impresión</span></div>
+              <div class="card"><i data-lucide="zap" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">kWh energía</span></div>
+              <div class="card"><i data-lucide="clock" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">horas trabajo</span></div>
+              <div class="card"><i data-lucide="trash-2" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">kg residuos</span></div>
+              <div class="card"><i data-lucide="truck" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">km transporte</span></div>
+              <div class="card accent"><i data-lucide="piggy-bank" class="icon"></i><span class="val" data-target="0">0</span><span class="unit">€ ahorro total</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧾 PÁGINA 3: DEMO + COMPARATIVA -->
+    <section id="page-demo" class="page" data-page="demo">
+      <div class="page-content split">
+        <div class="demo-form-panel">
+          <h2>Demo: Generar Factura</h2>
+          <p>Simula el flujo real de tu equipo.</p>
+          <form id="invForm">
+            <div class="field"><label><i data-lucide="user"></i> Nombre cliente</label><input type="text" id="inv-name" value="Cliente Demo"></div>
+            <div class="field"><label><i data-lucide="building"></i> CIF / NIF</label><input type="text" id="inv-cif" value="B12345678"></div>
+            <div class="field"><label><i data-lucide="tag"></i> Concepto</label><input type="text" id="inv-concept" value="Cena para 2 personas"></div>
+            <div class="row">
+              <div class="field"><label><i data-lucide="euro"></i> Importe</label><input type="number" id="inv-amount" value="45.50" step="0.01"></div>
+              <div class="field"><label><i data-lucide="percent"></i> IVA (%)</label><select id="inv-vat"><option value="10">10%</option><option value="21">21%</option><option value="4">4%</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Generar factura digital</button>
+          </form>
+          
+          <div class="compare-toggle">
+            <button class="ct-btn active" data-state="before">🔴 Antes (Papel)</button>
+            <button class="ct-btn" data-state="after">🟢 Después (Smart)</button>
+          </div>
+        </div>
+        
+        <div class="demo-preview-panel" id="demoPreview">
+          <!-- IMAGEN DE FACTURA EN PAPEL -->
+          <div id="paperInvoice" class="paper-invoice">
+            <img src="factura.png" alt="Factura en papel tradicional" class="factura-img">
+          </div>
+          <!-- FACTURA DIGITAL SMART -->
+          <div id="invoiceBox" class="invoice-box" hidden>
+            <div class="inv-header">
+              <div><strong>SmartRestaurant</strong><br><small>Digital & Sustainable</small></div>
+              <div class="inv-meta"><span class="inv-id">#SR-000000</span><br><span class="inv-date">--/--/----</span><br><span class="chip">✓ Pagada</span></div>
+            </div>
+            <div class="inv-client">
+              <div><small>CLIENTE</small><strong id="r-name">—</strong></div>
+              <div><small>CIF / NIF</small><strong id="r-cif">—</strong></div>
+            </div>
+            <table class="inv-table">
+              <thead><tr><th>Concepto</th><th class="t-right">Base</th><th class="t-right">IVA</th><th class="t-right">Total</th></tr></thead>
+              <tbody>
+                <tr><td id="r-concept">—</td><td class="t-right" id="r-base">—</td><td class="t-right" id="r-vat">—</td><td class="t-right" id="r-total">—</td></tr>
+              </tbody>
+            </table>
+            <div class="inv-footer"><small class="hash" id="r-hash">sha256:—</small><span class="eco">🌱 0g papel usado</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 💼 PÁGINA 4: MODELO DE NEGOCIO -->
+    <section id="page-business" class="page" data-page="business">
+      <div class="page-content">
+        <h2>Modelo de Negocio SaaS</h2>
+        <p class="sub">Suscripción mensual. Cero inversión inicial. Ahorro desde el día 1.</p>
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <h3>Básico</h3>
+            <div class="price">€19<span>/mes</span></div>
+            <p>Cafeterías y bares pequeños</p>
+            <ul class="features"><li>Facturación ilimitada</li><li>Panel web + App</li><li>Backup en nube</li></ul>
+            <button class="btn btn-ghost btn-block">Probar 14 días</button>
+          </div>
+          <div class="plan-card featured">
+            <div class="badge">Más popular</div>
+            <h3>Pro</h3>
+            <div class="price">€49<span>/mes</span></div>
+            <p>Restaurantes en crecimiento</p>
+            <ul class="features"><li>Multi-local (hasta 5)</li><li>Integración TPV</li><li>Exportación contable</li><li>Soporte prioritario</li></ul>
+            <button class="btn btn-primary btn-block">Empezar ahora</button>
+          </div>
+          <div class="plan-card">
+            <h3>Enterprise</h3>
+            <div class="price">A medida</div>
+            <p>Cadenas y franquicias</p>
+            <ul class="features"><li>Locales ilimitados</li><li>API privada</li><li>SLA & GDPR</li><li>Onboarding dedicado</li></ul>
+            <button class="btn btn-ghost btn-block">Hablar con ventas</button>
+          </div>
+        </div>
+        <div class="biz-note">
+          <i data-lucide="trending-up"></i>
+          <span>Escalable en toda la UE. Margen >85% al superar 500 locales.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🚀 PÁGINA 5: ROADMAP & FUTURO -->
+    <section id="page-roadmap" class="page" data-page="roadmap">
+      <div class="page-content">
+        <h2>Hoja de Ruta</h2>
+        <p class="sub">Evolución del producto en los próximos 18 meses.</p>
+        <div class="timeline">
+          <div class="rm-item done"><div class="dot"><i data-lucide="check"></i></div><div class="rm-card"><span class="date">Q1 2026</span><h4>MVP Funcional</h4><p>Facturación digital, panel web y envío por email. ✅ Completado.</p></div></div>
+          <div class="rm-item active"><div class="dot"><i data-lucide="loader"></i></div><div class="rm-card"><span class="date">Q3 2026</span><h4>App Móvil Nativa</h4><p>iOS y Android para que el cliente guarde sus facturas en su wallet.</p></div></div>
+          <div class="rm-item"><div class="dot"><i data-lucide="plug"></i></div><div class="rm-card"><span class="date">Q4 2026</span><h4>Pagos Integrados</h4><p>Cobro con Bizum, Stripe y Apple Pay desde la propia factura.</p></div></div>
+          <div class="rm-item"><div class="dot"><i data-lucide="brain"></i></div><div class="rm-card"><span class="date">Q2 2027</span><h4>IA Predictiva</h4><p>Asistente inteligente para stock, ventas y recomendaciones.</p></div></div>
+        </div>
+        <div class="impact-summary">
+          <h3>Impacto acumulado proyectado (1000 locales)</h3>
+          <div class="impact-bars">
+            <div class="bar-wrap"><span class="label">Papel ahorrado</span><div class="bar"><div class="fill" style="width:92%"></div></div><span class="val">450 tn</span></div>
+            <div class="bar-wrap"><span class="label">CO₂ evitado</span><div class="bar"><div class="fill" style="width:78%"></div></div><span class="val">1.2M kg</span></div>
+            <div class="bar-wrap"><span class="label">Dinero ahorrado</span><div class="bar"><div class="fill" style="width:85%"></div></div><span class="val">€3.8M</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-target="home"><i data-lucide="home"></i><span>Inicio</span></button>
+    <button class="nav-btn" data-target="simulator"><i data-lucide="calculator"></i><span>Simular</span></button>
+    <button class="nav-btn" data-target="demo"><i data-lucide="receipt"></i><span>Demo</span></button>
+    <button class="nav-btn" data-target="business"><i data-lucide="briefcase"></i><span>Negocio</span></button>
+    <button class="nav-btn" data-target="roadmap"><i data-lucide="map"></i><span>Futuro</span></button>
+  </nav>
+
+  <script src="utils.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      App.init();
+    });
+  </script>
+</body>
+</html>
